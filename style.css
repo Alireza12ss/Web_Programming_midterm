@@ -1,0 +1,235 @@
+/* Page colors and font */
+:root {
+  color-scheme: light;
+  font-family: "Vazirmatn", "Segoe UI", sans-serif;
+  color: #172f39;
+  background: #eaf3f3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  line-height: 1.65;
+}
+
+main {
+  width: min(100% - 2rem, 66rem);
+  margin: 3rem auto;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+h2 {
+  font-size: 1.2rem;
+}
+
+/* Search form, city buttons, and messages */
+.search-panel,
+.day-card {
+  background: #fff;
+  border: 1px solid #cfe0e0;
+  border-radius: 1rem;
+  padding: 1rem;
+}
+
+.search-panel {
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.search-row,
+.recent-buttons {
+  display: flex;
+  gap: .55rem;
+}
+
+.recent-buttons {
+  flex-wrap: wrap;
+}
+
+label {
+  display: block;
+  margin-bottom: .4rem;
+  font-weight: bold;
+}
+
+input,
+button {
+  font: inherit;
+  border-radius: .65rem;
+  padding: .6rem .8rem;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #8da7aa;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #187988;
+  outline-offset: 3px;
+}
+
+#search-button {
+  background: #075662;
+  color: #fff;
+}
+
+.recent {
+  margin-top: 1rem;
+}
+
+.recent h2 {
+  font-size: .95rem;
+  margin-bottom: .4rem;
+}
+
+.recent button,
+.results button {
+  color: #174e57;
+  background: #e9f4f4;
+}
+
+.recent button:hover,
+.results button:hover {
+  border-color: #187988;
+}
+
+#message:not(:empty) {
+  margin-top: .75rem;
+}
+
+.results {
+  list-style: none;
+  padding: 0;
+  margin: .75rem 0 0;
+}
+
+.results li+li {
+  margin-top: .4rem;
+}
+
+.results button {
+  width: 100%;
+  text-align: start;
+}
+
+/* Current weather card and night colors */
+.current-card {
+  margin-top: 1rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  border-radius: 1rem;
+  background: linear-gradient(130deg, #c0e8ed, #e6f4f7);
+}
+
+.current-card.night {
+  color: #fff;
+  background: linear-gradient(130deg, #25345a, #111e37);
+}
+
+.current-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: .75rem;
+}
+
+#unit-button {
+  color: inherit;
+  background: transparent;
+  border-color: currentColor;
+}
+
+.temperature {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  font-size: clamp(2.5rem, 8vw, 4rem);
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 2rem;
+  margin: 0;
+}
+
+.details dd {
+  margin: 0;
+  font-weight: bold;
+}
+
+#data-source {
+  margin-top: 1rem;
+}
+
+/* Weekly forecast cards */
+.forecast {
+  margin-top: 1.5rem;
+}
+
+.forecast-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: .5rem;
+  margin-top: .65rem;
+}
+
+.day-card {
+  padding: .65rem .25rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.day-card h3 {
+  margin: 0;
+  font-size: .95rem;
+}
+
+.day-card p {
+  font-size: .9rem;
+}
+
+.day-icon {
+  display: block;
+  font-size: 1.6rem;
+}
+
+/* Stack the forecast cards on small screens */
+@media (width < 600px) {
+  main {
+    margin-top: 1.5rem;
+  }
+
+  .forecast-days {
+    grid-template-columns: 1fr;
+  }
+}

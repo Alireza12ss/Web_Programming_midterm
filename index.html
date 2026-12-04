@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>هوای شهر من</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>هوای شهر من</h1>
+    </header>
+
+    <section class="search-panel" aria-label="جست‌وجوی شهر">
+      <form id="search-form">
+        <label for="city-input">نام شهر</label>
+        <div class="search-row">
+          <input id="city-input" placeholder="مثلاً تبریز یا Tabriz" autocomplete="off">
+          <button id="search-button">جست‌وجو</button>
+        </div>
+      </form>
+      <div id="recent" class="recent" hidden>
+        <h2>شهرهای اخیر</h2>
+        <div id="recent-buttons" class="recent-buttons"></div>
+      </div>
+      <p id="message" role="status"></p>
+      <ul id="results" class="results" aria-label="نتایج جست‌وجو" hidden></ul>
+    </section>
+
+    <section id="weather" aria-label="وضعیت هوا" hidden>
+      <article id="current-card" class="current-card">
+        <div class="current-heading">
+          <div>
+            <h2 id="city-name"></h2>
+            <p id="condition"></p>
+          </div>
+          <button id="unit-button" type="button"></button>
+        </div>
+        <div class="temperature">
+          <span id="current-icon" aria-hidden="true"></span>
+          <bdi id="current-temp"></bdi>
+        </div>
+        <dl class="details">
+          <div><dt>دمای احساسی</dt><dd><bdi id="feels-like"></bdi></dd></div>
+          <div><dt>رطوبت</dt><dd id="humidity"></dd></div>
+          <div><dt>سرعت باد</dt><dd id="wind"></dd></div>
+        </dl>
+        <p id="data-source" hidden></p>
+      </article>
+      <section class="forecast" aria-labelledby="forecast-title">
+        <h2 id="forecast-title">پیش‌بینی هفت روز</h2>
+        <div id="forecast-days" class="forecast-days"></div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
